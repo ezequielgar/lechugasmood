@@ -38,6 +38,10 @@ function loadPage(win: BrowserWindow, page: RendererPage): void {
   }
 }
 
+function appIcon(): string {
+  return path.join(app.getAppPath(), "assets", "icon.png");
+}
+
 function createOverlayWindow(): void {
   overlayWindow = new BrowserWindow({
     width: 380,
@@ -46,6 +50,7 @@ function createOverlayWindow(): void {
     resizable: false,
     alwaysOnTop: true,
     backgroundColor: "#111418",
+    icon: appIcon(),
     webPreferences: {
       preload: path.join(__dirname, "preload.js"),
     },
@@ -81,6 +86,7 @@ function ensurePlayerWindow(): BrowserWindow {
     frame: false,
     skipTaskbar: true,
     backgroundColor: "#000000",
+    icon: appIcon(),
     webPreferences: {
       preload: path.join(__dirname, "preload.js"),
       // This window renders remote content (YouTube embed) — keep it isolated.
