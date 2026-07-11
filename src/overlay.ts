@@ -135,6 +135,10 @@ async function init(): Promise<void> {
   btnSaveKeys.addEventListener("click", () => void saveKeys());
   $<HTMLButtonElement>("btn-settings").addEventListener("click", () => showView("setup"));
   $<HTMLButtonElement>("btn-quit").addEventListener("click", () => void window.lechugas.quit());
+  $<HTMLAnchorElement>("branding-link").addEventListener("click", (event) => {
+    event.preventDefault();
+    void window.lechugas.openExternal("https://lechugasweb.com.ar");
+  });
   btnCapture.addEventListener("click", () => void window.lechugas.captureNow());
   btnPause.addEventListener("click", async () => {
     config.paused = !config.paused;

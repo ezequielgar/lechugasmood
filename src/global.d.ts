@@ -49,6 +49,7 @@ declare global {
       setPaused: (value: boolean) => Promise<void>;
       setMuted: (value: boolean) => Promise<void>;
       quit: () => Promise<void>;
+      openExternal: (url: string) => Promise<void>;
       onStatus: (callback: (status: StatusUpdate) => void) => void;
       onPlayVideo: (callback: (video: PlayVideoPayload) => void) => void;
       onSetMuted: (callback: (muted: boolean) => void) => void;

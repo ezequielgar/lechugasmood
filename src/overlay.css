@@ -71,6 +71,7 @@ body {
 
 .view {
   padding: 14px;
+  padding-bottom: 62px; /* keep content clear of the fixed branding footer */
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -194,4 +195,39 @@ button.primary:disabled {
 #log-line {
   margin-top: 8px;
   min-height: 30px;
+}
+
+#branding {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--panel);
+  border-top: 1px solid var(--border);
+}
+
+.branding-logo {
+  width: 26px;
+  height: 26px;
+}
+
+.branding-text {
+  display: flex;
+  flex-direction: column;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+#branding-link {
+  color: var(--accent);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+#branding-link:hover {
+  text-decoration: underline;
 }

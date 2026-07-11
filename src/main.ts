@@ -1,4 +1,4 @@
-import { app, BrowserWindow, ipcMain, screen } from "electron";
+import { app, BrowserWindow, ipcMain, screen, shell } from "electron";
 import path from "node:path";
 import started from "electron-squirrel-startup";
 import { AppConfig, loadConfig, saveConfig } from "./main/config";
@@ -45,7 +45,7 @@ function appIcon(): string {
 function createOverlayWindow(): void {
   overlayWindow = new BrowserWindow({
     width: 380,
-    height: 620,
+    height: 660,
     frame: false,
     resizable: false,
     alwaysOnTop: true,
@@ -283,6 +283,13 @@ function registerIpc(): void {
 
   ipcMain.handle("app:quit", () => {
     app.quit();
+  });
+
+  const ALLOWED_EXTERNAL = ["https://lechugasweb.com.ar"];
+  ipcMain.handle("app:open-external", (_event, url: string) => {
+    if (ALLOWED_EXTERNAL.some((allowed) => url === allowed || url.startsWith(`${allowed}/`))) {
+      void shell.openExternal(url);
+    }
   });
 }
 

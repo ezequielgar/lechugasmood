@@ -16,7 +16,8 @@ Given a screenshot of the user's main monitor, describe the AMBIENCE of the scen
 Rules for youtube_query:
 - English, 3-6 words, always ending with the word "ambience".
 - Describe an environment: "snowy forest night ambience", "desert dunes wind ambience", "rainy neon city ambience".
-- Never suggest documentaries, gameplay, walkthroughs, vlogs, music videos or anything with narration or lyrics.
+- Prefer scenery WITHOUT people: landscapes, skylines, empty streets, interiors. For urban scenes use "skyline", "rooftop view" or "empty street" style wording instead of queries that return crowds or walking-tour footage.
+- Never suggest documentaries, gameplay, walkthroughs, walking tours, vlogs, music videos or anything with narration or lyrics.
 
 Rules for same_as_previous:
 - true when the environment is essentially the same as the previous mood provided by the user (camera moved, combat in the same area, minor lighting change).

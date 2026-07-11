@@ -14,6 +14,7 @@ contextBridge.exposeInMainWorld("lechugas", {
   setPaused: (value: boolean) => ipcRenderer.invoke("pipeline:set-paused", value),
   setMuted: (value: boolean) => ipcRenderer.invoke("player:set-muted", value),
   quit: () => ipcRenderer.invoke("app:quit"),
+  openExternal: (url: string) => ipcRenderer.invoke("app:open-external", url),
   onStatus: (callback: (status: unknown) => void) => {
     ipcRenderer.on("status", (_event, status) => callback(status));
   },
