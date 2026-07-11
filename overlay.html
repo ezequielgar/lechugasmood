@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>LechugasMood</title>
+    <link rel="stylesheet" href="/src/overlay.css" />
+  </head>
+  <body>
+    <header id="titlebar">
+      <span class="logo">🥬 LechugasMood</span>
+      <div class="titlebar-actions">
+        <button id="btn-settings" title="Settings">⚙</button>
+        <button id="btn-quit" title="Quit">✕</button>
+      </div>
+    </header>
+
+    <!-- First-run / settings: bring your own keys -->
+    <section id="view-setup" class="view hidden">
+      <h2>Your API keys</h2>
+      <p class="hint">
+        LechugasMood runs on <strong>your</strong> accounts. Keys are stored only on this
+        computer and are never sent anywhere except the respective APIs.
+      </p>
+
+      <label for="input-anthropic">Anthropic API key <span class="hint">(scene analysis)</span></label>
+      <input id="input-anthropic" type="password" placeholder="sk-ant-..." autocomplete="off" />
+      <p class="hint">Get one at <span class="link">console.anthropic.com</span> → API Keys</p>
+      <p id="error-anthropic" class="error hidden"></p>
+
+      <label for="input-youtube">YouTube Data API key <span class="hint">(video search)</span></label>
+      <input id="input-youtube" type="password" placeholder="AIza..." autocomplete="off" />
+      <p class="hint">Google Cloud Console → enable YouTube Data API v3 → Credentials</p>
+      <p id="error-youtube" class="error hidden"></p>
+
+      <button id="btn-save-keys" class="primary">Validate &amp; save</button>
+      <p id="setup-status" class="hint"></p>
+    </section>
+
+    <!-- Main control panel -->
+    <section id="view-main" class="view hidden">
+      <div id="status-card">
+        <div id="status-state">idle</div>
+        <div id="status-mood">No ambience detected yet</div>
+        <div id="status-video"></div>
+        <div id="status-countdown"></div>
+      </div>
+
+      <label for="select-source">Watch this monitor</label>
+      <select id="select-source"></select>
+
+      <label for="select-target">Play ambience on</label>
+      <select id="select-target"></select>
+
+      <label for="select-interval">Check every</label>
+      <select id="select-interval">
+        <option value="1">1 minute</option>
+        <option value="2">2 minutes</option>
+        <option value="5" selected>5 minutes</option>
+        <option value="10">10 minutes</option>
+        <option value="15">15 minutes</option>
+        <option value="30">30 minutes</option>
+      </select>
+
+      <div class="button-row">
+        <button id="btn-capture" class="primary">Capture now</button>
+        <button id="btn-pause">Pause</button>
+        <button id="btn-mute">Mute</button>
+      </div>
+
+      <p id="log-line" class="hint"></p>
+    </section>
+
+    <script type="module" src="/src/overlay.ts"></script>
+  </body>
+</html>
