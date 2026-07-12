@@ -15,6 +15,19 @@ if (started) {
 // The player window must autoplay YouTube embeds without a user gesture.
 app.commandLine.appendSwitch("autoplay-policy", "no-user-gesture-required");
 
+// Only one instance — a second launch just focuses the existing overlay.
+if (!app.requestSingleInstanceLock()) {
+  app.quit();
+}
+app.on("second-instance", () => {
+  if (overlayWindow && !overlayWindow.isDestroyed()) {
+    if (overlayWindow.isMinimized()) {
+      overlayWindow.restore();
+    }
+    overlayWindow.focus();
+  }
+});
+
 let config: AppConfig;
 let overlayWindow: BrowserWindow | null = null;
 let playerWindow: BrowserWindow | null = null;
@@ -39,7 +52,12 @@ function loadPage(win: BrowserWindow, page: RendererPage): void {
 }
 
 function appIcon(): string {
-  return path.join(app.getAppPath(), "assets", "icon.png");
+  // In dev the repo tree is available; in the packaged app only the Vite
+  // output ships, so use the logo that Vite copies from public/.
+  if (MAIN_WINDOW_VITE_DEV_SERVER_URL) {
+    return path.join(app.getAppPath(), "assets", "icon.png");
+  }
+  return path.join(__dirname, `../renderer/${MAIN_WINDOW_VITE_NAME}/lechugas.png`);
 }
 
 function createOverlayWindow(): void {
