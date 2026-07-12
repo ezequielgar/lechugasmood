@@ -1,4 +1,4 @@
-import { app, BrowserWindow, ipcMain, screen, shell } from "electron";
+import { app, BrowserWindow, ipcMain, screen, session, shell } from "electron";
 import path from "node:path";
 import started from "electron-squirrel-startup";
 import { AppConfig, loadConfig, saveConfig } from "./main/config";
@@ -312,6 +312,16 @@ function registerIpc(): void {
 }
 
 app.on("ready", () => {
+  // YouTube's embed player rejects requests without a Referer (error 153).
+  // The packaged player page loads from file://, which sends none — inject one.
+  session.defaultSession.webRequest.onBeforeSendHeaders(
+    { urls: ["https://www.youtube.com/*", "https://www.youtube-nocookie.com/*"] },
+    (details, callback) => {
+      details.requestHeaders["Referer"] = "https://lechugasweb.com.ar/";
+      callback({ requestHeaders: details.requestHeaders });
+    },
+  );
+
   config = loadConfig();
   registerIpc();
   createOverlayWindow();
